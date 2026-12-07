@@ -80,14 +80,14 @@ pdbp = "*"
 tabulate = "*"
 [tool.pixi.tasks]
 install-npm = { cmd = "npm install", inputs = [ "package.json", "package-lock.json" ], outputs = [
-  "node_modules"
+  "node_modules",
 ], description = "Install Node.js dependencies for Slidev presentations" }
 pytask = { cmd = "pytask", depends-on = [ "install-npm" ], description = "Run the full computational pipeline" }
 tests = { cmd = "pytest", description = "Run tests" }
 tests-with-cov = { cmd = "pytest --cov-report=xml --cov=./", description = "Run tests with coverage" }
 view-paper = { cmd = "jupyter book start", description = "View the HTML paper in browser" }
 view-pres = { cmd = "npx slidev documents/presentation.md", depends-on = [
-  "install-npm"
+  "install-npm",
 ], description = "View the presentation in browser" }
 [tool.pixi.feature.docs.dependencies]
 jupyter-book = ">=2.0"
